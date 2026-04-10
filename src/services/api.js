@@ -16,10 +16,17 @@ export const fetchExchangeRates = async (baseCurrency = 'INR') => {
 
 export const fetchFinancialNews = async () => {
 
-  const API_KEY = import.meta.env.VITE_NEWS_API_KEY;
-
   try {
-    const response = await axios.get(`https://newsapi.org/v2/top-headlines?category=business&language=en&apiKey=${API_KEY}`);
+    let response;
+    
+    // NewsAPI blocks frontend requests on production (returns 426), so we use a Vercel proxy.
+    // In local development, direct requests still work perfectly.
+    if (import.meta.env.DEV) {
+      const API_KEY = import.meta.env.VITE_NEWS_API_KEY;
+      response = await axios.get(`https://newsapi.org/v2/top-headlines?category=business&language=en&apiKey=${API_KEY}`);
+    } else {
+      response = await axios.get('/api/news');
+    }
 
     if (response.data && response.data.articles) {
 
