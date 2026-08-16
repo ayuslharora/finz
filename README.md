@@ -69,10 +69,16 @@ cp .env.example .env
 ```
 
 ```env
+# Server-only secret, used by api/news.js. Never exposed to the client.
+GNEWS_API_KEY=your_gnews_api_key_here
+
+# Client-exposed, used only in local dev to call GNews directly from the browser.
 VITE_GNEWS_API_KEY=your_gnews_api_key_here
 ```
 
 > ⚠️ Never commit your `.env` file — it's already covered by `.gitignore`.
+>
+> Only vars prefixed `VITE_` are inlined into the client bundle by Vite — keep secrets like `GNEWS_API_KEY` unprefixed so they stay server-side only.
 
 ### Run locally
 
@@ -115,7 +121,7 @@ api/
 
 ## 🔐 API Keys & Security
 
-In production (Vercel), news requests go through the `/api/news` serverless function so your GNews API key stays server-side and out of the client bundle. In local development, the key is read from `VITE_GNEWS_API_KEY` in your `.env` file.
+In production (Vercel), news requests go through the `/api/news` serverless function, which reads the server-only `GNEWS_API_KEY` — this never gets bundled into client-side code since it lacks the `VITE_` prefix. In local development, `src/services/api.js` calls GNews directly from the browser using `VITE_GNEWS_API_KEY`.
 
 ---
 
@@ -124,7 +130,7 @@ In production (Vercel), news requests go through the `/api/news` serverless func
 This project is configured for [Vercel](https://vercel.com):
 
 1. Import the repo into Vercel
-2. Add `VITE_GNEWS_API_KEY` under **Project Settings → Environment Variables**
+2. Add `GNEWS_API_KEY` under **Project Settings → Environment Variables** (server-only; only this is required in production)
 3. Deploy 🚀
 
 `vercel.json` handles SPA rewrites so client-side routing works correctly on refresh/deep links.
