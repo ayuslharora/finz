@@ -31,18 +31,14 @@ export const fetchFinancialNews = async () => {
       return response.data.articles.slice(0, 5).map((article, index) => ({
         id: index,
         title: article.title,
+        url: article.url,
         source: article.source.name,
         time: new Date(article.publishedAt).toLocaleDateString()
       }));
     }
   } catch (error) {
-    console.warn("Failed to fetch real news. Falling back to sample data.", error.message);
+    console.warn('Failed to fetch news', error.message);
   }
 
-  // Fallback for when news fetch fails
-  return [
-    { id: 1, title: 'Indian Markets Hit All-Time High Following Tech Earnings', source: 'Finance Daily', time: 'Today' },
-    { id: 2, title: 'RBI announces new guidelines for digital payments and UPI', source: 'Economic Times', time: 'Yesterday' },
-    { id: 3, title: '5 Strategies to Maximize Your Savings in 2026', source: 'Wealth Magazine', time: 'Yesterday' }
-  ];
+  return [];
 };

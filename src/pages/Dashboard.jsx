@@ -11,7 +11,7 @@ import { FiArrowRight, FiTrendingUp } from 'react-icons/fi';
 const Dashboard = () => {
   const { transactions, deleteTransaction } = useFinanceContext();
   const { formatCurrency, loading: ratesLoading } = useCurrency();
-  const [news, setNews] = useState([]);
+  const [news, setNews] = useState(null);
 
   useEffect(() => {
     const loadNews = async () => {
@@ -81,9 +81,12 @@ const Dashboard = () => {
                 <h2 className="text-lg font-bold text-white tracking-tight drop-shadow-md">Market News</h2>
               </div>
               <div className="space-y-4">
-                {news.map(article => (
+                {news?.length === 0 && (
+                  <p className="text-sm text-slate-400">News is unavailable right now. Please check back later.</p>
+                )}
+                {news?.map(article => (
                   <div key={article.id} className="border-b border-white/5 last:border-0 pb-4 last:pb-0">
-                    <h4 className="font-bold text-slate-100 text-sm leading-snug mb-2 cursor-pointer hover:text-indigo-300 transition-colors drop-shadow-sm">{article.title}</h4>
+                    <a href={article.url} target="_blank" rel="noopener noreferrer" className="block font-bold text-slate-100 text-sm leading-snug mb-2 hover:text-indigo-300 transition-colors drop-shadow-sm">{article.title}</a>
                     <div className="flex justify-between items-center text-xs text-slate-400 font-medium tracking-wide">
                         <span>{article.source}</span>
                         <span>{article.time}</span>
